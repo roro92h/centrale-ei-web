@@ -5,14 +5,14 @@ import axios from 'axios';
 import Movie from '../../components/Movie/movie';
 import useFetchMovies from '../../useEffects/useFetchMovies';
 
-const API_TOKEN = "eyJhbGciOiJIUzI1NiJ9..."
+const API_TOKEN = "eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiJiNmVkODZiZjA1NWYyNmZkODA1ZWQxNGU3YzkyMmFmOSIsIm5iZiI6MTc4MDI5ODM1OC42ODUsInN1YiI6IjZhMWQzMjc2M2QzN2QwMjcwNzRhZDI3NiIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.npkAf_dfZ5c7bSxR03AB2mmceL9_HGvomcWt1iEaCj0"
 axios.defaults.headers.common['Authorization'] = `Bearer ${API_TOKEN}`
 
 function Home() {
   const [movieName, setMovieName] = useState("");
   const movies = useFetchMovies();
   const [filteredMovies, setFilteredMovies] = useState([]);
-  const langues = ["toutes", ...new Set(movies.map((movie) => movie.original_language))];
+  const langues = ["toutes", ...new Set(movies.map((movie) => movie.language))];
 
   useEffect(() => {
     setFilteredMovies(movies); // ← synchronise quand movies est chargé
@@ -23,7 +23,7 @@ function Home() {
   }
 
   function filtrerParLangue(langue) {
-    const resultat = movies.filter((movie) => movie.original_language === langue);
+    const resultat = movies.filter((movie) => movie.language === langue);
     setFilteredMovies(resultat);
   }
 
@@ -43,7 +43,7 @@ function Home() {
   }
 }}>
   {langues.map((langue) => (
-    <option key={langue} value={langue}>{langue}</option>
+    <option key={crypto.randomUUID()} value={langue}>{langue}</option>
   ))}
 </select>
 

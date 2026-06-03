@@ -8,9 +8,11 @@ function useFetchMovies() {
 
     useEffect(() => {
         axios
-            .get("/api/3/movie/popular")
+            .get("http://localhost:8000/movies")
+            // .get("/api/3/movie/popular") with API TMDB direct 
             .then((response) => {
-                const top10 = response.data.results.slice(0, 10);
+                const top10 = response.data.movies;
+                // const top10 = response.data.results.slice(0,10); with API TMDB direct 
                 SetMovies(top10);
                 SetFilteredMovies(movies);
                 console.log(response)
